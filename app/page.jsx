@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import BlogCarousel from "./components/BlogCarousel";
 import Coverflow from "./components/Coverflow";
 import FeaturedProjectTile from "./components/FeaturedProjectTile";
@@ -63,7 +63,7 @@ const experience = [
     date: "Nov 2022 — Jun 2024",
     role: "Business Analyst",
     place: "Upride Networks · Bangalore",
-    logo: "/logos/upride.png",
+    logo: "/logos/upride_network_private_ltd_logo.jpeg",
     detail:
       "Analysed booking demand and community performance, supporting fleet decisions and operations generating AUD 10,000 in monthly revenue.",
   },
@@ -82,6 +82,7 @@ const education = [
     date: "Feb 2025 — Nov 2026",
     role: "Master of Business Analytics",
     place: "Deakin University · Melbourne",
+    logo: "/logos/Deakin_University_Logo_2017.svg.webp",
     detail:
       "Focused on data analytics, business intelligence, machine learning in business, and strategic decision-making.",
   },
@@ -89,6 +90,7 @@ const education = [
     date: "Aug 2018 — Aug 2022",
     role: "B.E. Electronics & Communications",
     place: "RV College of Engineering",
+    logo: "/logos/logo1747830943224.webp",
     detail:
       "Built a foundation in systems thinking, programming, and technical problem-solving, including published prosthetics research.",
   },
@@ -190,9 +192,28 @@ const insights = [
   },
 ];
 
-function Timeline({ items }) {
+function Timeline({ items, children }) {
+  const ref = useRef(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className="timeline">
+    <div ref={ref} className={`timeline${inView ? " in-view" : ""}`}>
       {items.map((item) => (
         <article className="timeline-item" key={`${item.date}-${item.role}`}>
           <span className="timeline-dot" aria-hidden="true" />
@@ -205,6 +226,7 @@ function Timeline({ items }) {
           <p>{item.detail}</p>
         </article>
       ))}
+      {children}
     </div>
   );
 }
@@ -373,7 +395,19 @@ export default function Home() {
         <div className="history-grid">
           <div>
             <h3>Experience</h3>
-            <Timeline items={experience} />
+            <Timeline items={experience}>
+              <a
+                className="button button-outline linkedin-button"
+                href="https://www.linkedin.com/in/nikhil-gupta-au/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.45-2.14 2.94v5.66H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.62 0 4.29 2.38 4.29 5.48v6.26ZM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z" />
+                </svg>
+                LinkedIn
+              </a>
+            </Timeline>
           </div>
           <div>
             <h3>Education & credentials</h3>
