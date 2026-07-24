@@ -1,0 +1,7 @@
+packages:
+  - "."
+
+allowBuilds:
+  sharp: true
+
+verifyDepsBeforeRun: false
