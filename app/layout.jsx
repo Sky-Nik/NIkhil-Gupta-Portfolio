@@ -18,7 +18,7 @@ export const metadata = {
     "Melbourne",
   ],
   icons: {
-    icon: "/favicon.svg",
+    icon: "/logos/nikhil%20logo.png",
   },
   openGraph: {
     title: "Nikhil Gupta | Business Analyst & AI/ML Portfolio",

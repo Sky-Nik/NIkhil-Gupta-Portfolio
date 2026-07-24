@@ -18,7 +18,7 @@ export default function SiteHeader() {
   return (
     <header className="site-header">
       <a className="brand" href="/" aria-label="Nikhil Gupta home">
-        <span className="brand-mark">NG</span>
+        <img className="brand-mark" src="/logos/nikhil%20logo.png" alt="" />
         <span>NIKHIL GUPTA</span>
       </a>
       <button

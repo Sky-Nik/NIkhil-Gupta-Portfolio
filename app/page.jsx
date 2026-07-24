@@ -55,6 +55,7 @@ const experience = [
     date: "Jan 2026 — Present",
     role: "Founder & Business Analyst",
     place: "TapCraft Studio · Melbourne",
+    logo: "/logos/tapcraft.png",
     detail:
       "Built an internal analytics platform across CRM, inventory, quotations, cost, and live sales; converted acquisition and pricing analysis into 20 first-month clients.",
   },
@@ -62,6 +63,7 @@ const experience = [
     date: "Nov 2022 — Jun 2024",
     role: "Business Analyst",
     place: "Upride Networks · Bangalore",
+    logo: "/logos/upride.png",
     detail:
       "Analysed booking demand and community performance, supporting fleet decisions and operations generating AUD 10,000 in monthly revenue.",
   },
@@ -69,6 +71,7 @@ const experience = [
     date: "Aug 2021 — Sep 2022",
     role: "Product Manager",
     place: "Create Protocol",
+    logo: "/logos/create.png",
     detail:
       "Used market and competitor research to shape partnerships, increase lead conversion by 15%, and support AUD 22,000 in early-stage funding.",
   },
@@ -193,6 +196,9 @@ function Timeline({ items }) {
       {items.map((item) => (
         <article className="timeline-item" key={`${item.date}-${item.role}`}>
           <span className="timeline-dot" aria-hidden="true" />
+          {item.logo && (
+            <img className="timeline-logo" src={item.logo} alt="" />
+          )}
           <p className="timeline-place">{item.place}</p>
           <time>{item.date}</time>
           <h4>{item.role}</h4>
@@ -501,7 +507,7 @@ export default function Home() {
       <footer className="site-footer">
         <div>
           <a className="brand footer-brand" href="#home">
-            <span className="brand-mark">NG</span>
+            <img className="brand-mark" src="/logos/nikhil%20logo.png" alt="" />
             <span>NIKHIL GUPTA</span>
           </a>
           <p>Business Analyst · Data & Business Analytics</p>

@@ -80,7 +80,7 @@ export default function ProjectsPage() {
       <footer className="site-footer compact-footer">
         <div>
           <a className="brand footer-brand" href="/">
-            <span className="brand-mark">NG</span>
+            <img className="brand-mark" src="/logos/nikhil%20logo.png" alt="" />
             <span>NIKHIL GUPTA</span>
           </a>
           <p>Business Analyst · Data & Business Analytics</p>

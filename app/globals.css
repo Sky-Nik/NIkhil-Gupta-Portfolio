@@ -95,11 +95,13 @@ img {
 .brand-mark {
   display: grid;
   place-items: center;
-  width: 42px;
+  width: 34px;
   height: 34px;
+  padding: 6px;
   color: var(--black);
   background: var(--white);
-  border-radius: 4px 13px 4px 13px;
+  border-radius: 50%;
+  object-fit: contain;
   font-size: 12px;
   font-weight: 900;
   letter-spacing: -0.08em;
@@ -1376,6 +1378,15 @@ img {
   border-radius: 50%;
 }
 
+.timeline-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--white);
+  margin-bottom: 10px;
+}
+
 .timeline-place {
   margin: 0 0 18px !important;
   color: #e8e5dd !important;
@@ -2115,7 +2126,7 @@ img {
   }
 
   .brand-mark {
-    width: 38px;
+    width: 31px;
     height: 31px;
   }
 
