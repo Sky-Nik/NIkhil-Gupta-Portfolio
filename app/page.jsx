@@ -288,6 +288,9 @@ export default function Home() {
             >
               Download résumé <span aria-hidden="true">↓</span>
             </a>
+            <a className="button button-outline" href="/life-outside-work">
+              Life outside work <Arrow />
+            </a>
           </div>
         </div>
         <div className="capability-marquee" aria-label="Core capabilities">
