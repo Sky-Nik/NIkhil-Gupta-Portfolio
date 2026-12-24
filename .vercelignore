@@ -1,0 +1,9 @@
+/gen/
+/voice/
+/out/
+/.next/
+/node_modules/
+/intro.*
+/flow-prompts.md
+*.log
+/.claude/
