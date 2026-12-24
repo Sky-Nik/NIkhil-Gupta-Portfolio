@@ -111,7 +111,7 @@ export default async function ProjectPage({ params }: Props) {
 
       <header className="cs-top">
         <div className="wrap">
-          <Link href="/" className="cs-brand"><img className="cs-mark" src="/logos/nikhil-logo.png" alt="" width={36} height={36} />{PROFILE.name}</Link>
+          <Link href="/" className="cs-brand"><img className="cs-mark" src="/logos/Nikhil-Mark-Dark.svg" alt="" width={36} height={36} />{PROFILE.name}</Link>
           <Link href="/#work" className="cs-back">← All work</Link>
         </div>
       </header>

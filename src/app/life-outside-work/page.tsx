@@ -45,7 +45,7 @@ export default function LifePage() {
 
       <header className="lf-top">
         <div className="wrap">
-          <Link href="/" className="lf-brand"><img src="/logos/nikhil-logo.png" alt="" width={36} height={36} />{PROFILE.name}</Link>
+          <Link href="/" className="lf-brand"><img src="/logos/Nikhil-Mark-Dark.svg" alt="" width={36} height={36} />{PROFILE.name}</Link>
           <Link href="/" className="lf-back">← Back to portfolio</Link>
         </div>
       </header>

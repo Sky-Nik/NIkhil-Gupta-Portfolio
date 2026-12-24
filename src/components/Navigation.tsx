@@ -74,7 +74,7 @@ export function Navigation() {
       <nav className={`nv${scrolled ? " is-scrolled" : ""}`} aria-label="Primary">
         <div className="wrap">
           <a href="#home" className="nv-brand" onClick={go("home")} aria-label={`${PROFILE.name}, back to top`}>
-            <span className="nv-mark"><img src="/logos/nikhil-logo.png" alt="" width={38} height={38} /></span>
+            <span className="nv-mark"><img src="/logos/Nikhil-Mark-Dark.svg" alt="" width={38} height={38} /></span>
             <span className="nv-name">{PROFILE.name}</span>
           </a>
           <div className="nv-links">
