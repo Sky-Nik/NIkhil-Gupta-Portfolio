@@ -37,12 +37,8 @@ export function useScrollProgress(ref: RefObject<Element | null>, start = 0.7, e
     const on = () => { if (!raf) raf = requestAnimationFrame(tick); };
     tick();
     window.addEventListener("scroll", on, { passive: true });
-    window.addEventListener("resize", on, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", on);
-      window.removeEventListener("resize", on);
-      cancelAnimationFrame(raf);
-    };
+    window.addEventListener("resize", on);
+    return () => { window.removeEventListener("scroll", on); window.removeEventListener("resize", on); cancelAnimationFrame(raf); };
   }, [ref, start, end]);
   return p;
 }

@@ -9,6 +9,7 @@ import { Achievements } from "@/components/sections/Achievements";
 import { Contact } from "@/components/sections/Contact";
 import { RevealObserver, SmoothScroll } from "@/lib/scroll";
 
+// ponytail: no Certifications section — the résumé lists none (rule: no data → no section).
 export default function Page() {
   return (
     <>

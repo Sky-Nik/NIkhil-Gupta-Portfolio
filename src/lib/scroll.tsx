@@ -22,7 +22,7 @@ export function SmoothScroll() {
   useEffect(() => {
     if (prefersReducedMotion()) return;
     lenis = new Lenis({ lerp: 0.1 });
-    (window as unknown as { lenis: Lenis }).lenis = lenis;
+    (window as unknown as { lenis: Lenis }).lenis = lenis; // handy for QA scripts
     let raf = requestAnimationFrame(function loop(t) { lenis?.raf(t); raf = requestAnimationFrame(loop); });
     return () => { cancelAnimationFrame(raf); lenis?.destroy(); lenis = null; };
   }, []);
